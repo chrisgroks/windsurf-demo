@@ -14,7 +14,17 @@ export const gameState = {
         y: 0
     },
     food: [],
-    aiPlayers: []
+    aiPlayers: [],
+    // Enhanced score tracking
+    statistics: {
+        cellsEaten: 0,
+        splitsPerformed: 0,
+        gameStartTime: Date.now(),
+        highScore: parseInt(localStorage.getItem('gameHighScore') || '0'),
+        lastScore: 0,
+        scoreAnimations: []
+    },
+    displayScore: STARTING_SCORE
 };
 
 export const mouse = { x: 0, y: 0 };

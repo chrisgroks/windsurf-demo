@@ -31,10 +31,52 @@
             font-size: 20px;
             color: #333;
             text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
         }
         :root[data-theme="dark"] #score {
             color: #fff;
             text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+        }
+        #score.high-score-active {
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            transform: scale(1.05);
+        }
+        @keyframes high-score-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .high-score-pulse {
+            animation: high-score-pulse 0.5s ease-in-out 2;
+        }
+        #statistics {
+            position: absolute;
+            top: 50px;
+            left: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #666;
+            background-color: rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            min-width: 150px;
+        }
+        :root[data-theme="dark"] #statistics {
+            color: #ccc;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 3px 0;
+        }
+        .stat-label {
+            color: #888;
+        }
+        .stat-value {
+            font-weight: bold;
+            color: #4CAF50;
         }
         #leaderboard {
             position: absolute;
@@ -207,6 +249,20 @@
 <body>
     <canvas id="gameCanvas"></canvas>
     <div id="score">Score: 0</div>
+    <div id="statistics">
+        <div class="stat-item">
+            <span class="stat-label">Cells Eaten:</span>
+            <span class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Splits:</span>
+            <span class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Time:</span>
+            <span class="stat-value">0:00</span>
+        </div>
+    </div>
     <div id="leaderboard">
         <h3>Leaderboard</h3>
         <div id="leaderboard-content"></div>

@@ -13,6 +13,7 @@ import {
     MERGE_FORCE,
     MERGE_START_FORCE
 } from './config.js';
+import { scoreDisplay } from './scoreDisplay.js';
 
 const AI_NAMES = [
     'Cursor',
@@ -241,7 +242,10 @@ export function handlePlayerSplit() {
         gameState.playerCells.length < MAX_PLAYER_CELLS
     );
 
-    cellsToSplit.forEach(cell => splitPlayerCell(cell));
+    if (cellsToSplit.length > 0) {
+        scoreDisplay.incrementSplits();
+        cellsToSplit.forEach(cell => splitPlayerCell(cell));
+    }
 }
 
 export function updateAI() {

@@ -1,8 +1,10 @@
 import { gameState } from './gameState.js';
 import { getSize, calculateCenterOfMass } from './utils.js';
+import { featureFlags } from './featureFlags.js';
 import { WORLD_SIZE, COLORS, FOOD_SIZE } from './config.js';
+import { scoreDisplay } from './scoreDisplay.js';
 
-let canvas, ctx, minimapCanvas, minimapCtx, scoreElement, leaderboardContent;
+let canvas, ctx, minimapCanvas, minimapCtx, scoreElement, leaderboardContent, statisticsElement;
 
 export function initRenderer(canvasElements) {
     canvas = canvasElements.gameCanvas;
@@ -11,6 +13,14 @@ export function initRenderer(canvasElements) {
     minimapCtx = minimapCanvas.getContext('2d');
     scoreElement = canvasElements.scoreElement;
     leaderboardContent = canvasElements.leaderboardContent;
+    statisticsElement = canvasElements.statisticsElement;
+
+    // Initialize score display system
+    scoreDisplay.init({
+        scoreElement: scoreElement,
+        statsElement: statisticsElement,
+        highScoreElement: scoreElement
+    });
 
     // Initial canvas setup
     resizeCanvas();
@@ -105,8 +115,10 @@ export function drawGame() {
         }
     });
 
-    // Update score display
-    scoreElement.textContent = `Score: ${Math.floor(gameState.playerCells.reduce((sum, cell) => sum + cell.score, 0))}`;
+    // Update score display using enhanced score system
+    const totalScore = Math.floor(gameState.playerCells.reduce((sum, cell) => sum + cell.score, 0));
+    scoreDisplay.updateScore(totalScore);
+    scoreDisplay.render(ctx);
 }
 
 export function drawMinimap() {
@@ -175,6 +187,10 @@ export function updateLeaderboard() {
 
     allPlayers.sort((a, b) => b.score - a.score);
     
+    // Update score display using enhanced score system
+    const totalScore = Math.floor(gameState.playerCells.reduce((sum, cell) => sum + cell.score, 0));
+    scoreDisplay.updateScore(totalScore);
+    scoreDisplay.render(ctx);
     leaderboardContent.innerHTML = allPlayers
         .slice(0, 5)
         .map((player, index) => `
