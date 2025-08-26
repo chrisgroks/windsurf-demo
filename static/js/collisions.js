@@ -2,6 +2,7 @@ import { gameState } from './gameState.js';
 import { getDistance, getSize, getRandomPosition, findSafeSpawnLocation } from './utils.js';
 import { FOOD_SIZE, FOOD_SCORE, COLLISION_THRESHOLD, FOOD_COUNT, AI_COUNT, STARTING_SCORE, WORLD_SIZE } from './config.js';
 import { respawnAI } from './entities.js';
+import { scoreDisplay } from './scoreDisplay.js';
 
 export function handleFoodCollisions() {
     // Player cells eating food
@@ -12,6 +13,7 @@ export function handleFoodCollisions() {
 
             if (distance < playerSize + FOOD_SIZE) {
                 playerCell.score += FOOD_SCORE;
+                scoreDisplay.incrementCellsEaten();
                 return false;
             }
             return true;
@@ -56,6 +58,7 @@ export function handlePlayerAICollisions() {
                     const currentGain = scoreGains.get(playerCellIndex) || 0;
                     scoreGains.set(playerCellIndex, currentGain + ai.score + 100);
                     aiIndicesToRemove.add(aiIndex);
+                    scoreDisplay.incrementCellsEaten();
                 }
                 // AI is bigger
                 else if (aiSize > playerSize * COLLISION_THRESHOLD) {

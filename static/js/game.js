@@ -67,7 +67,8 @@ async function initGame() {
             gameCanvas: document.getElementById('gameCanvas'),
             minimapCanvas: document.getElementById('minimap'),
             scoreElement: document.getElementById('score'),
-            leaderboardContent: document.getElementById('leaderboard-content')
+            leaderboardContent: document.getElementById('leaderboard-content'),
+            statisticsElement: document.getElementById('statistics')
         };
 
         // Verify all elements are found
